@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProxiGuard | Engineering Safety</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --dark: #0a0a0c;
+            --panel: #161b22;
+            --safe: #00ff88;
+            --warn: #ffb300;
+            --danger: #ff0044;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section with Live Background */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(10,10,12,0.7), rgba(10,10,12,0.9)), 
+                        url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&q=80&w=2069');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: #fff; margin-bottom: 10px; }
+        .logo span { color: var(--primary); }
+
+        h1 { font-family: 'Orbitron', sans-serif; font-size: 3rem; margin: 0; text-transform: uppercase; }
+        .tagline { color: var(--primary); letter-spacing: 3px; font-weight: bold; }
+
+        /* Dashboard Panel */
+        .dashboard {
+            max-width: 1000px;
+            margin: -50px auto 50px auto;
+            background: var(--panel);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid #30363d;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        /* Simulation Controls */
+        .control-side { border-right: 1px solid #30363d; padding-right: 40px; }
+        
+        .slider-box {
+            background: #0d1117;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .dist-readout { font-size: 2.5rem; font-family: 'Orbitron'; color: var(--primary); margin: 10px 0; }
+
+        /* Virtual Hardware */
+        .hardware-side { text-align: center; }
+
+        #virtual-lcd {
+            background: #051605;
+            border: 10px solid #222;
+            border-radius: 5px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: var(--safe);
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 0 15px var(--safe);
+            padding: 20px;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .led-row { display: flex; justify-content: space-around; }
+        .led {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: rgba(0,0,0,0.3);
+            transition: 0.4s;
+            border: 4px solid #333;
+        }
+
+        /* Active LED States */
+        .active-g { background: var(--safe); box-shadow: 0 0 40px var(--safe); color: #000; }
+        .active-y { background: var(--warn); box-shadow: 0 0 40px var(--warn); color: #000; }
+        .active-r { background: var(--danger); box-shadow: 0 0 40px var(--danger); color: #000; }
+
+        .info-cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--panel);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 200px;
+            border: 1px solid #30363d;
+        }
+
+        .card i { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="logo"><i class="fas fa-shield-halved"></i> PROXI<span>GUARD</span></div>
+        <p class="tagline">ENGINEERING SAFETY SYSTEMS</p>
+        <h1>Smart Security Logic</h1>
+    </section>
+
+    <div class="dashboard">
+        <div class="control-side">
+            <h3><i class="fas fa-sliders"></i> Sensor Simulation</h3>
+            <p>Slide to simulate distance from the ultrasonic sensor.</p>
+            <div class="slider-box">
+                <input type="range" id="distRange" min="2" max="100" value="60">
+                <div class="dist-readout"><span id="liveDist">60</span><small>cm</small></div>
+            </div>
+            <div style="margin-top:20px;">
+                <p><i class="fas fa-microchip"></i> <strong>Processing:</strong> Arduino Uno R3</p>
+                <p><i class="fas fa-rss"></i> <strong>Input:</strong> HC-SR04 Ultrasonic</p>
+            </div>
+        </div>
+
+        <div class="hardware-side">
+            <div id="virtual-lcd">
+                <div id="line1">Dist: 60 cm</div>
+                <div id="line2" style="font-size: 0.8rem;">STATUS: SYSTEM SAFE</div>
+            </div>
+            
+            <div class="led-row">
+                <div id="lg" class="led active-g">GREEN</div>
+                <div id="ly" class="led">YELLOW</div>
+                <div id="lr" class="led">RED</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-cards">
+        <div class="card"><i class="fas fa-bolt"></i><h3>5V DC</h3><p>USB Powered</p></div>
+        <div class="card"><i class="fas fa-code"></i><h3>C++</h3><p>Arduino Logic</p></div>
+        <div class="card"><i class="fas fa-user-shield"></i><h3>Ready</h3><p>Security Grade</p></div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('distRange');
+        const liveDist = document.getElementById('liveDist');
+        const l1 = document.getElementById('line1');
+        const l2 = document.getElementById('line2');
+        const lcd = document.getElementById('virtual-lcd');
+        
+        const lg = document.getElementById('lg');
+        const ly = document.getElementById('ly');
+        const lr = document.getElementById('lr');
+
+        slider.oninput = function() {
+            let d = this.value;
+            liveDist.innerHTML = d;
+            
+            // Logic mimicking the Arduino code
+            lg.className = 'led';
+            ly.className = 'led';
+            lr.className = 'led';
+
+            if (d > 30) {
+                l1.innerText = "Dist: " + d + " cm";
+                l2.innerText = "STATUS: SYSTEM SAFE";
+                lcd.style.color = "#00ff88";
+                lcd.style.textShadow = "0 0 15px #00ff88";
+                lg.classList.add('active-g');
+            } 
+            else if (d <= 30 && d > 10) {
+                l1.innerText = "Dist: " + d + " cm";
+                l2.innerText = "WARNING: PROXIMITY";
+                lcd.style.color = "#ffb300";
+                lcd.style.textShadow = "0 0 15px #ffb300";
+                ly.classList.add('active-y');
+            } 
+            else {
+                l1.innerText = "ALARM ACTIVE!";
+                l2.innerText = "RESTRICTED ZONE";
+                lcd.style.color = "#ff0044";
+                lcd.style.textShadow = "0 0 15px #ff0044";
+                lr.classList.add('active-r');
+            }
+        };
+    </script>
+</body>
+</html>

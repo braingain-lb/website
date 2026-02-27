@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Gain | Gain the Brain</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --accent-blue: #00d2ff;
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 10%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .nav-logo-frame {
+            height: 60px; /* Adjust based on your preference */
+            width: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid var(--accent-blue);
+            padding: 2px; /* Small padding between frame and logo */
+        }
+
+        .nav-logo-img {
+            height: 100%;
+            width: auto;
+            max-width: 100%;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .social-nav a {
+            color: #fff;
+            margin-left: 1.5rem;
+            font-size: 1.4rem;
+            transition: 0.3s;
+        }
+        .social-nav a:hover { color: var(--accent-blue); }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: radial-gradient(circle at center, #0f172a 0%, #000 100%);
+        }
+
+        .main-logo-frame {
+            height: 180px;
+            width: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 4px solid var(--accent-blue);
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.6);
+            padding: 5px; /* Padding between frame and logo */
+        }
+
+        .main-logo-img {
+            height: 100%;
+            width: auto;
+            max-width: 100%;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span { color: var(--accent-blue); }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 800px;
+            margin: 1.5rem 0;
+        }
+
+        /* Content Sections */
+        .section-container {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--glass);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-12px);
+            background: rgba(0, 210, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card i { font-size: 3.5rem; color: var(--accent-blue); margin-bottom: 1.5rem; }
+        .card h3 { font-family: 'Orbitron'; margin-bottom: 1rem; font-size: 1.4rem; }
+        .card p { color: var(--text-dim); font-size: 0.95rem; }
+
+        /* Contact Section */
+        .contact-area {
+            background: linear-gradient(to bottom, #050505, #0f172a);
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255,255,255,0.05);
+            padding: 1.2rem 2.5rem;
+            border-radius: 100px;
+            margin: 10px;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-weight: 600;
+        }
+
+        .contact-btn:hover { background: #fff; color: #000; }
+        .whatsapp-btn:hover { background: #25D366; color: #fff; border-color: #25D366; }
+
+        .btn-cta {
+            background: var(--accent-blue);
+            color: #000;
+            padding: 1.2rem 3rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 800;
+            font-family: 'Orbitron';
+            letter-spacing: 1px;
+            transition: 0.3s;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .btn-cta:hover { box-shadow: 0 0 35px rgba(0, 210, 255, 0.6); transform: scale(1.05); }
+
+        footer {
+            padding: 60px 10% 30px;
+            text-align: center;
+            border-top: 1px solid var(--glass);
+            font-size: 0.85rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="nav-logo-frame"><img src="logo.png" alt="Brain Gain Logo" class="nav-logo-img"></a>
+        <div class="social-nav">
+            <a href="https://www.instagram.com/braingain_lb/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@braingain_lb?_r=1&_t=ZS-94HTI1RJx4i" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="main-logo-frame"><img src="logo.png" alt="Brain Gain" class="main-logo-img"></div>
+        <h1>GAIN THE <span>BRAIN</span></h1>
+        <p>Lebanon's premier hub for technical excellence. We bridge the gap between theory and reality through professional engineering workshops and high-stakes academic tutoring.</p>
+        <a href="#services" class="btn-cta">Explore Our Programs</a>
+    </header>
+
+    <section id="services" class="section-container">
+        <h2>Our Excellence Tracks</h2>
+        <div class="grid">
+            
+            <a href="proximity-project.html" class="card">
+                <i class="fas fa-microchip"></i>
+                <h3>Robotics & Coding</h3>
+                <p>Hands-on Coding and electronics workshops. Build advanced systems like our ultrasonic proximity detectors.</p>
+                <span style="color:var(--accent-blue); margin-top:15px; font-weight:700;">LIVE DEMO &rarr;</span>
+            </a>
+
+            <div class="card">
+                <i class="fas fa-university"></i>
+                <h3>STEM & Engineering</h3>
+                <p>Advanced support for University students. Deep dives into STEM subjects, engineering circuit design, and technical problem solving.</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Academic Mastery</h3>
+                <p>Specialized tutoring and intensive prep for <b>Brevet</b>, <b>Terminale</b>, and <b>SAT</b> exams. Gain the competitive edge.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact-area">
+        <h2>Get in Touch</h2>
+        <p>Book a workshop or schedule a tutoring session today.</p>
+        
+        <div style="margin-top: 30px;">
+            <a href="mailto:braingaincontact@gmail.com" class="contact-btn">
+                <i class="fas fa-envelope"></i> braingaincontact@gmail.com
+            </a>
+            <a href="https://wa.me/96171335221" class="contact-btn whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp: +961 71 335 221
+            </a>
+        </div>
+
+        <div style="margin-top: 60px;">
+            <p style="color:var(--text-dim)">Follow us on Social Media</p>
+            <div class="social-nav" style="display: flex; justify-content: center; margin-top: 15px;">
+                <a href="https://www.instagram.com/braingain_lb/" target="_blank" style="font-size: 2.5rem; margin: 0 20px;"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@braingain_lb?_r=1&_t=ZS-94HTI1RJx4i" target="_blank" style="font-size: 2.5rem; margin: 0 20px;"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 BRAIN GAIN LEBANON. Empowering future engineers through precision education.</p>
+    </footer>
+
+</body>
+</html>
